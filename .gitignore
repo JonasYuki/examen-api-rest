@@ -1,0 +1,6 @@
+Frontend/node_modules/
+Frontend/.angular/
+Backend/venv/
+Backend/__pycache__/
+Backend/db.sqlite3
+.env

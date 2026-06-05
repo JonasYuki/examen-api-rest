@@ -1,0 +1,153 @@
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar card">
+    <div class="brand">
+      <h2>🎓 Académia</h2>
+      <p>Portail Administration</p>
+    </div>
+    
+    <nav class="menu">
+      <button [class.active]="activeTab === 'etudiants'" (click)="setTab('etudiants')">🧑‍🎓 Étudiants</button>
+      <button [class.active]="activeTab === 'cours'" (click)="setTab('cours')">📚 Cours</button>
+      <button [class.active]="activeTab === 'promotions'" (click)="setTab('promotions')">🗓️ Promotions</button>
+      <button [class.active]="activeTab === 'notes'" (click)="setTab('notes')">📝 Notes</button>
+    </nav>
+
+    <div class="user-info">
+      <span>Dashboard interactif et stylisé</span>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+    
+    <div class="header-bar card">
+      <h1>Gestion des {{ activeTab | titlecase }}</h1>
+      <button (click)="loadData()">🔄 Rafraîchir les données</button>
+    </div>
+
+    <div *ngIf="errorMsg" class="error-banner">{{ errorMsg }}</div>
+
+    <div class="dashboard-grid">
+      
+      <!-- Colonne de Liste -->
+      <div class="card data-list">
+        <h3>Liste existante</h3>
+        
+        <!-- Liste ETUDIANTS -->
+        <table *ngIf="activeTab === 'etudiants'">
+          <tr><th>ID</th><th>Matricule</th><th>Nom</th><th>Promotion (ID)</th><th>Actions</th></tr>
+          <tr *ngFor="let e of etudiants">
+            <td>#{{ e.id }}</td>
+            <td>{{ e.matricule }}</td>
+            <td>{{ e.nom }}</td>
+            <td>{{ e.promotion }}</td>
+            <td class="actions">
+              <button class="small" (click)="voirMoyenne(e.id)">📊 Moyenne</button>
+              <button class="small danger" (click)="supprimer('etudiants', e.id)">🗑️</button>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Liste COURS -->
+        <table *ngIf="activeTab === 'cours'">
+          <tr><th>ID</th><th>Code</th><th>Intitulé</th><th>Actions</th></tr>
+          <tr *ngFor="let c of cours">
+            <td>#{{ c.id }}</td>
+            <td>{{ c.code }}</td>
+            <td>{{ c.intitule }}</td>
+            <td class="actions">
+              <button class="small danger" (click)="supprimer('cours', c.id)">🗑️</button>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Liste PROMOTIONS -->
+        <table *ngIf="activeTab === 'promotions'">
+          <tr><th>ID</th><th>Nom</th><th>Année</th><th>Actions</th></tr>
+          <tr *ngFor="let p of promotions">
+            <td>#{{ p.id }}</td>
+            <td>{{ p.nom }}</td>
+            <td>{{ p.annee }}</td>
+            <td class="actions">
+              <button class="small danger" (click)="supprimer('promotions', p.id)">🗑️</button>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Liste NOTES -->
+        <table *ngIf="activeTab === 'notes'">
+          <tr><th>ID</th><th>Etudiant ID</th><th>Cours ID</th><th>Valeur</th><th>Date</th><th>Actions</th></tr>
+          <tr *ngFor="let n of notes">
+            <td>#{{ n.id }}</td>
+            <td>{{ n.etudiant }}</td>
+            <td>{{ n.cours }}</td>
+            <td style="font-weight: bold; color: var(--primary)">{{ n.valeur }} / 20</td>
+            <td>{{ n.date }}</td>
+            <td class="actions">
+              <button class="small danger" (click)="supprimer('notes', n.id)">🗑️</button>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Colonne d'Action / Création -->
+      <div class="action-column">
+        
+        <!-- Moyenne Display -->
+        <div class="card moyenne-card" *ngIf="activeTab === 'etudiants' && moyenneAffichee">
+          <h3>Statistiques Étudiant</h3>
+          <p>Étudiant: <strong>{{ moyenneAffichee.matricule }}</strong></p>
+          <div class="moyenne-circle">
+            {{ moyenneAffichee.moyenne | number:'1.2-2' }} <small>/ 20</small>
+          </div>
+        </div>
+
+        <!-- Forms -->
+        <div class="card form-card">
+          <h3>Nouveau {{ activeTab === 'promotions' ? 'Promotion' : activeTab | titlecase }}</h3>
+          
+          <!-- Etudiant Form -->
+          <div *ngIf="activeTab === 'etudiants'">
+            <input type="text" placeholder="Matricule (ex: ETU001)" [(ngModel)]="newEtudiant.matricule">
+            <input type="text" placeholder="Nom de l'étudiant" [(ngModel)]="newEtudiant.nom">
+            <select [(ngModel)]="newEtudiant.promotion">
+              <option value="">Sélectionnez une promotion...</option>
+              <option *ngFor="let p of promotions" [value]="p.id">{{ p.nom }} ({{ p.annee }})</option>
+            </select>
+            <button (click)="creerEtudiant()" class="full-width">➕ Ajouter l'étudiant</button>
+          </div>
+
+          <!-- Cours Form -->
+          <div *ngIf="activeTab === 'cours'">
+            <input type="text" placeholder="Code (ex: CS101)" [(ngModel)]="newCours.code">
+            <input type="text" placeholder="Intitulé du cours" [(ngModel)]="newCours.intitule">
+            <button (click)="creerCours()" class="full-width">➕ Ajouter le cours</button>
+          </div>
+
+          <!-- Promotion Form -->
+          <div *ngIf="activeTab === 'promotions'">
+            <input type="text" placeholder="Nom (ex: Informatique)" [(ngModel)]="newPromotion.nom">
+            <input type="number" placeholder="Année" [(ngModel)]="newPromotion.annee">
+            <button (click)="creerPromotion()" class="full-width">➕ Ajouter la promotion</button>
+          </div>
+
+          <!-- Note Form -->
+          <div *ngIf="activeTab === 'notes'">
+            <select [(ngModel)]="newNote.etudiant">
+              <option value="">Sélectionnez un étudiant...</option>
+              <option *ngFor="let e of etudiants" [value]="e.id">{{ e.matricule }} - {{ e.nom }}</option>
+            </select>
+            <select [(ngModel)]="newNote.cours">
+              <option value="">Sélectionnez un cours...</option>
+              <option *ngFor="let c of cours" [value]="c.id">{{ c.intitule }}</option>
+            </select>
+            <input type="number" placeholder="Valeur de la note (sur 20)" [(ngModel)]="newNote.valeur">
+            <button (click)="creerNote()" class="full-width">➕ Ajouter la note</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

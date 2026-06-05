@@ -1,0 +1,161 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  padding: 24px;
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.sidebar {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 24px;
+  height: calc(100vh - 48px);
+  border-top: 4px solid var(--accent); /* Touche de doré */
+}
+
+.brand h2 {
+  margin: 0 0 5px 0;
+  color: var(--primary);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.brand p {
+  margin: 0 0 30px 0;
+  color: var(--accent); /* Doré */
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.menu button {
+  background: transparent;
+  color: var(--text-muted);
+  justify-content: flex-start;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.menu button:hover {
+  background: #f3f4f6;
+  color: var(--primary);
+  transform: none;
+}
+
+.menu button.active {
+  background: rgba(29, 78, 216, 0.08);
+  color: var(--primary);
+  font-weight: 600;
+  border-left: 4px solid var(--accent); /* Barre dorée pour l'onglet actif */
+  border-radius: 0 8px 8px 0;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-top: 4px solid var(--primary);
+}
+
+.header-bar h1 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--text-main);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.data-list {
+  min-height: 500px;
+}
+
+.action-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.full-width {
+  width: 100%;
+  justify-content: center;
+}
+
+.small {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.moyenne-card {
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  color: white;
+}
+
+.moyenne-card h3 {
+  color: white;
+  margin-top: 0;
+}
+
+.moyenne-circle {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 4px solid var(--accent); /* Cercle doré */
+  background: white;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 20px auto;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.moyenne-circle small {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.error-banner {
+  background: #fef2f2;
+  color: var(--danger);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #fca5a5;
+  text-align: center;
+  font-weight: 500;
+}
